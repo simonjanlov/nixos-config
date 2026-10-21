@@ -66,6 +66,10 @@ in
         extraOptions = [ "--network=host" ];
       };
 
+      simon.backups.paths = [
+        cfg.mediaLocation # Youtube videos
+        config.users.users.tubearchivist.home # Container and state
+      ];
       virtualisation.oci-containers.containers.tubearchivist-es = {
         image = "bbilly1/tubearchivist-es";
         environment = {
