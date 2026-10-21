@@ -55,7 +55,7 @@ in
           REDIS_CON = "redis://${tubearchivistRedisConfig.bind}:${builtins.toString tubearchivistRedisConfig.port}";
           TA_USERNAME = "admin";
           TA_BACKEND_PORT = "8081";
-          TA_HOST = "https://tube.dyn.iikon.se";
+          TA_HOST = "https://tube.${config.simon.domain.homelab.domain}";
           TZ = config.time.timeZone;
         };
         environmentFiles = [ "${keys.tubearchivist-secrets.path}" ];
