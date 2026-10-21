@@ -45,8 +45,6 @@ in
           HOST_GID = "${builtins.toString config.users.groups.tubearchivist.gid}";
           TA_USERNAME = "admin";
           TA_BACKEND_PORT = "8081";
-          # TA_PASSWORD = "verysecret";
-          # ELASTIC_PASSWORD = "verysecret";
           TA_HOST = "https://tube.dyn.iikon.se";
           TZ = config.time.timeZone;
         };
@@ -72,7 +70,6 @@ in
       virtualisation.oci-containers.containers.tubearchivist-es = {
         image = "bbilly1/tubearchivist-es";
         environment = {
-          # ELASTIC_PASSWORD = "verysecret";
           ES_JAVA_OPTS = "-Xms1g -Xmx1g";
           "xpack.security.enabled" = "true";
           "discovery.type" = "single-node";
@@ -82,8 +79,6 @@ in
         volumes = [ "/var/lib/tubearchivist/elasticsearch:/usr/share/elasticsearch/data" ];
         ports = [ "9200:9200" ];
       };
-
-      # services.elasticsearch.enable = true;
 
       services.redis.servers.tubearchivist.enable = true;
       services.redis.servers.tubearchivist.port = 6379;
