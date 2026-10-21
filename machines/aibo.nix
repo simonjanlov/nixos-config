@@ -25,6 +25,7 @@
     "/home/simon/.emacs.d"
     "/home/simon/.config/Slack/Cache"
     "/home/simon/Downloads"
+    "/etc/nixos/secrets"
   ];
 
   services.pipewire = {
