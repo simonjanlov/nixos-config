@@ -28,6 +28,9 @@ in
           home = "/var/lib/tubearchivist";
           createHome = true;
           linger = true;
+          extraGroups = [ "keys" ];
+          subUidRanges = [ { startUid = 100000; count = 65536; } ];
+          subGidRanges = [ { startGid = 100000; count = 65536; } ];
         };
         groups.tubearchivist = {
           gid = 978;
@@ -36,13 +39,11 @@ in
 
       virtualisation.podman.defaultNetwork.settings.dns_enabled = true;
       virtualisation.oci-containers.containers.tubearchivist = {
-        # podman.user = "tubearchivist";
+        podman.user = "tubearchivist";
         image = "bbilly1/tubearchivist:v0.5.12";
         environment = {
           ES_URL = "http://127.0.0.1:9200";
           REDIS_CON = "redis://${tubearchivistRedisConfig.bind}:${builtins.toString tubearchivistRedisConfig.port}";
-          HOST_UID = "${builtins.toString config.users.users.tubearchivist.uid}";
-          HOST_GID = "${builtins.toString config.users.groups.tubearchivist.gid}";
           TA_USERNAME = "admin";
           TA_BACKEND_PORT = "8081";
           TA_HOST = "https://tube.dyn.iikon.se";
