@@ -16,6 +16,15 @@ in
         Whether to host Tube Archivist.
       '';
       };
+
+      mediaLocation = lib.mkOption {
+        default = "/srv/media/tubearchivist";
+        example = "/var/lib/tubearchivist";
+        description = ''
+        Where to store the Youtube video files.
+      '';
+      };
+
     };
 
   config = lib.mkIf cfg.enable
@@ -51,7 +60,7 @@ in
         };
         environmentFiles = [ "${keys.tubearchivist-secrets.path}" ];
         volumes = [
-          "/srv/media/tubearchivist:/youtube"
+          "${cfg.mediaLocation}:/youtube"
           "tubearchivist-data:/cache"
         ];
         extraOptions = [ "--network=host" ];
