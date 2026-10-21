@@ -51,7 +51,7 @@ in
         environmentFiles = [ "${keys.tubearchivist-secrets.path}" ];
         volumes = [
           "/srv/media/tubearchivist:/youtube"
-          "/var/cache/tubearchivist:/cache"
+          "tubearchivist-data:/cache"
         ];
         extraOptions = [ "--network=host" ];
       };
@@ -76,7 +76,7 @@ in
           "path.repo" = "/usr/share/elasticsearch/data/snapshot";
         };
         environmentFiles = [ "${keys.tubearchivist-secrets.path}" ];
-        volumes = [ "/var/lib/tubearchivist/elasticsearch:/usr/share/elasticsearch/data" ];
+        volumes = [ "tubearchivist-es:/usr/share/elasticsearch/data" ];
         ports = [ "9200:9200" ];
       };
 
