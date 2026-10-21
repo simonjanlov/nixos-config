@@ -57,17 +57,6 @@ in
         extraOptions = [ "--network=host" ];
       };
 
-      systemd.services.podman-tubearchivist = {
-        serviceConfig = {
-          RestartSec = 10;
-        };
-        unitConfig = {
-          StartLimitInterval = 50;
-          StartLimitBurst = 3;
-        };
-      };
-      # # swap this for opensearch?
-      # # try nix module for opensearch instead
       virtualisation.oci-containers.containers.tubearchivist-es = {
         image = "bbilly1/tubearchivist-es";
         environment = {
