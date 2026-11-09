@@ -5,6 +5,7 @@ let
 
   emacs = pkgs.emacsWithPackagesFromUsePackage {
     config = ./dotfiles/emacs-config-simon.org;
+    package = pkgs.emacs-pwayl;
     defaultInitFile = true;
 
     override = final: prev: {
