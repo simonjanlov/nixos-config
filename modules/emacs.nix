@@ -7,15 +7,6 @@ let
     config = ./dotfiles/emacs-config-simon.org;
     package = pkgs.emacs-pwayl;
     defaultInitFile = true;
-
-    override = final: prev: {
-      projectile = prev.melpaPackages.projectile.overrideAttrs (oldAttrs: oldAttrs // {
-        propagatedBuildInputs = oldAttrs.propagatedBuildInputs ++ [ final.consult ];
-      });
-      treemacs-projectile = prev.melpaPackages.treemacs-projectile.overrideAttrs (oldAttrs: oldAttrs // {
-        propagatedBuildInputs = oldAttrs.propagatedBuildInputs ++ [ final.projectile ];
-      });
-    };
   };
 
   languageServers = with pkgs; [
