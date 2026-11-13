@@ -46,6 +46,8 @@
         "nextcloud-admin-pw".keyFile = "/etc/nixos/secrets/nextcloud-admin-pw";
         "nextcloud-secrets".keyFile = "/etc/nixos/secrets/nextcloud-secrets-kumo";
         "msmtp-secrets".keyFile = "/etc/nixos/secrets/msmtp-secrets-kumo";
+        "tubearchivist-secrets".keyFile = "/etc/nixos/secrets/tubearchivist-secrets-kumo";
+        "tubearchivist-secrets".user = "tubearchivist";
       };
     };
 
