@@ -20,6 +20,7 @@ in
     {
       environment.systemPackages = with pkgs; [
         # nomachine-client
+        rustdesk-flutter
         ungoogled-chromium
       ];
 
