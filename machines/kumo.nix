@@ -20,6 +20,7 @@
   simon.intrusion-prevention.enable = true;
   simon.msmtp.enable = true;
   simon.tube-archivist.enable = true;
+  simon.karakeep.enable = true;
 
   simon.backups.paths = [ "/srv/file-storage" ];
 
