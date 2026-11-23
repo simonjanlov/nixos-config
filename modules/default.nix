@@ -25,5 +25,6 @@
       ./prompt-styling.nix
       ./msmtp.nix
       ./tube-archivist.nix
+      ./karakeep.nix
     ];
 }
