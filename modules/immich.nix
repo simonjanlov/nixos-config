@@ -40,7 +40,10 @@ in
       services.immich.accelerationDevices = [ "/dev/dri/renderD128" ];
       users.users.immich.extraGroups = [ "video" "render" ];
 
-      simon.backups.paths = [ "${config.services.immich.mediaLocation}" ];
+      simon.backups.paths = [
+        "${config.services.immich.mediaLocation}"
+        "/var/lib/immich"
+      ];
 
       simon.nginx-base.enable = true;
 
