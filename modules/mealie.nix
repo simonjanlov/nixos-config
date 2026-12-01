@@ -78,5 +78,9 @@ in
             };
         };
 
+      simon.backups.paths = [
+        "/var/lib/mealie"
+      ];
+
     };
 }
