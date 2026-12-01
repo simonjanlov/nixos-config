@@ -27,23 +27,6 @@ in
 
   config = mkIf cfg.enable
     {
-      # nixpkgs.overlays =
-      #   let
-      #     pkgs_251130 = (import
-      #       (builtins.fetchGit {
-      #         name = "nixos-2025_11_30";
-      #         url = "https://github.com/NixOS/nixpkgs";
-      #         # ref = "nixos-unstable";
-      #         rev = "2d293cbfa5a793b4c50d17c05ef9e385b90edf6c";
-      #         shallow = true;
-      #       }) {}
-      #     );
-      #   in
-      #     [
-      #       (final: prev: {
-      #         wireplumber = pkgs_251130.wireplumber;
-      #       })
-      #     ];
       simon.common-graphical.enable = true;
 
       environment.sessionVariables = {
