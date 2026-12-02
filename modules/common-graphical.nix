@@ -57,7 +57,7 @@ with lib;
                 font = "monospace:size=9";
               };
               colors-dark = {
-                alpha = 0.97;
+                # alpha = 0.97;
 
                 # ef-dream based theme
                 background = "222025";
