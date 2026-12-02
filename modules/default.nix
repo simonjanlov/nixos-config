@@ -26,5 +26,6 @@
       ./msmtp.nix
       ./tube-archivist.nix
       ./karakeep.nix
+      ./common-graphical.nix
     ];
 }
