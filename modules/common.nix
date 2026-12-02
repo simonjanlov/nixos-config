@@ -56,6 +56,10 @@
       services.avahi.nssmdns4 = true;
       services.avahi.nssmdns6 = true;
 
+      environment.interactiveShellInit = ''
+        alias g='cd /etc/nixos && gocryptfs -nonempty secrets_encrypted secrets'
+      '';
+
       # Use the global nixpkgs options as opposed to home-manager specific nixpkgs
       home-manager.useGlobalPkgs = true;
 
