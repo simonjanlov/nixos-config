@@ -17,7 +17,9 @@ let
 
   emacsWithLanguageServers = pkgs.runCommand "emacs-with-language-servers" {
     nativeBuildInputs = [ pkgs.makeWrapper ]; } ''
-      makeWrapper ${emacs}/bin/emacs $out/bin/emacs --prefix PATH : ${lib.makeBinPath languageServers }
+      makeWrapper ${emacs}/bin/emacs $out/bin/emacs \
+      --add-flag "--no-splash" \
+      --prefix PATH : ${lib.makeBinPath languageServers }
       ln -s ${emacs}/share $out/share
     '';
 in
