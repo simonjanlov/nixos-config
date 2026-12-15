@@ -40,6 +40,8 @@ with lib;
 
       services.displayManager.gdm.enable = true;
 
+      services.udisks2.enable = true;
+
       fonts.packages = with pkgs; [
         iosevka
         nerd-fonts.departure-mono
