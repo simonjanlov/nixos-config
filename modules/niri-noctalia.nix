@@ -56,6 +56,7 @@ with lib;
                     hide-after-inactive-ms = 1000;
                   };
 
+                  ### INPUTS ###
                   input = {
                     warp-mouse-to-focus = {};
                     focus-follows-mouse._props = { max-scroll-amount = "10%"; };
@@ -70,7 +71,6 @@ with lib;
                       accel-speed = 0.0;
                     };
                   };
-
 
                   ### KEYBINDINGS ###
                   binds = {
@@ -94,6 +94,7 @@ with lib;
                     Print.screenshot = {};
                     "Ctrl+Print".screenshot-screen = {};
 
+                    ## XF86 Keys ##
                     XF86AudioRaiseVolume = noctalia-locked ["volume-up"];
                     XF86AudioLowerVolume = noctalia-locked ["volume-down"];
                     XF86AudioMute = noctalia-locked ["volume-mute"];
@@ -103,21 +104,25 @@ with lib;
 
                     "Mod+Alt+N" = noctalia-locked ["nightlight-toggle"];
 
+                    ## Focus other window ##
                     "Mod+Left".focus-column-left-or-last = {};
                     "Mod+Down".focus-window-down-or-top = {};
                     "Mod+Up".focus-window-up-or-bottom = {};
                     "Mod+Right".focus-column-right-or-first = {};
 
+                    ## Focus other monitor ##
                     "Mod+Shift+Left".focus-monitor-left =  {};
                     "Mod+Shift+Right".focus-monitor-right =  {};
                     "Mod+Shift+Up".focus-monitor-up =  {};
                     "Mod+Shift+Down".focus-monitor-down =  {};
 
+                    ## Move workspace to other monitor ##
                     "Shift+Ctrl+Alt+Left".move-workspace-to-monitor-left = {};
                     "Shift+Ctrl+Alt+Right".move-workspace-to-monitor-right = {};
                     "Shift+Ctrl+Alt+Up".move-workspace-to-monitor-up = {};
                     "Shift+Ctrl+Alt+Down".move-workspace-to-monitor-down = {};
 
+                    ## Move window ##
                     "Mod+Ctrl+Left".move-column-left = {};
                     "Mod+Ctrl+Down".move-window-down = {};
                     "Mod+Ctrl+Up".move-window-up = {};
@@ -127,22 +132,22 @@ with lib;
                     "Mod+Ctrl+K".move-window-up = {};
                     "Mod+Ctrl+L".move-column-right = {};
 
+                    ## Consume/expel ##
                     "Mod+Ctrl+Comma".consume-or-expel-window-left = {};
                     "Mod+Ctrl+Period".consume-or-expel-window-right = {};
                     "Mod+Ctrl+Minus".consume-window-into-column = {};
 
+                    ## Column width ##
                     "Mod+Comma".set-column-width = "-10%";
                     "Mod+Period".set-column-width = "+10%";
-                    "Mod+R".switch-preset-column-width = {}; # Define widths
+                    "Mod+R".switch-preset-column-width = {};
                     "Mod+Shift+R".switch-preset-column-width-back = {};
                     "Mod+Ctrl+Shift+R".switch-preset-window-height = {};
                     "Mod+Ctrl+R".reset-window-height = {};
                     "Mod+F".maximize-column = {};
                     "Mod+Shift+F".fullscreen-window = {};
 
-                    "Mod+E".spawn = [ "emacs" ];
-                    "Mod+T".spawn = [ "foot" ];
-
+                    ## Focus workspace ##
                     "Mod+Page_Down".focus-workspace-down = {};
                     "Mod+Page_Up".focus-workspace-up = {};
                     "Mod+1".focus-workspace = "01-chat";
@@ -151,13 +156,19 @@ with lib;
                     "Mod+4".focus-workspace = "04-emacs";
                     "Mod+5".focus-workspace = "05-misc";
 
+                    ## Move window to workspace ##
                     "Mod+Shift+1".move-window-to-workspace = "01-chat";
                     "Mod+Shift+2".move-window-to-workspace = "02-browser";
                     "Mod+Shift+3".move-window-to-workspace = "03-terminal";
                     "Mod+Shift+4".move-window-to-workspace = "04-emacs";
                     "Mod+Shift+5".move-window-to-workspace = "05-misc";
+
+                    ## Spawn programs ##
+                    "Mod+E".spawn = [ "emacs" ];
+                    "Mod+T".spawn = [ "foot" ];
                   };
 
+                  ### VISUAL LAYOUT ###
                   layout = {
                     shadow.draw-behind-window = true;
                     center-focused-column = "never";
