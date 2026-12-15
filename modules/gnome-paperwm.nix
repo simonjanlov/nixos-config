@@ -2,6 +2,18 @@
 
 let
   cfg = config.simon.gnome-paperwm;
+
+  ### TEMP, while paperWM is not available for Gnome 51
+  paperwm51 = pkgs.gnomeExtensions.paperwm.overrideAttrs (old: {
+    version = "51.0.0";
+    src = pkgs.fetchFromGitHub {
+      owner = "paperwm";
+      repo = "PaperWM";
+      rev = "v51.0.0";
+      hash = "sha256-m01roFOC/iGHWlKer6X/Qn+MWDl6NJ1YG0KPz3IiqH4=";
+    };
+  });
+
 in
 {
   options.simon.gnome-paperwm =
@@ -20,7 +32,8 @@ in
       simon.gnome.enable = true;
 
       environment.systemPackages = [
-        pkgs.gnomeExtensions.paperwm
+        # pkgs.gnomeExtensions.paperwm
+        paperwm51
         pkgs.gnomeExtensions.unite
         ];
 
@@ -33,6 +46,8 @@ in
                   "paperwm@paperwm.github.com"
                   "unite@hardpixel.eu"
                 ];
+                ### Temporary, while Paper WM and unite is not compatible with Gnome 51
+                disable-extension-version-validation = true;
               };
 
               "org/gnome/shell/extensions/paperwm" = {
