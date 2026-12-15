@@ -75,6 +75,12 @@
           enable = true;
           sessionVariables.EDITOR = "emacs";
           historyIgnore = [ "ls" "cd" "exit" ];
+          initExtra = ''
+            hex=fd9353
+            rgb="$((16#''${hex:0:2}));$((16#''${hex:2:2}));$((16#''${hex:4:2}))"
+            PS1=''${PS1//1;32m/1;38;2;''${rgb}m}
+            unset hex rgb
+          '';
         };
 
         programs.git = {
