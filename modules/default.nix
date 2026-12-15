@@ -27,5 +27,6 @@
       ./tube-archivist.nix
       ./karakeep.nix
       ./common-graphical.nix
+      ./niri-noctalia.nix
     ];
 }
