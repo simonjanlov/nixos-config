@@ -669,7 +669,7 @@
 
 ** Hungry delete
 
-   #+begin_src emacs-lisp :tangle no
+   #+begin_src emacs-lisp :tangle yes
 
      (use-package hungry-delete
        :ensure t
