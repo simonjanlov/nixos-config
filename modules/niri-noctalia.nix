@@ -343,6 +343,35 @@ with lib;
                     { workspace._args = [ "03-terminal" ]; }
                     { workspace._args = [ "04-emacs" ]; }
                     { workspace._args = [ "05-misc" ]; }
+
+                    # { workspace = {
+                    #     _args = [ "04-emacs" ];
+                    #     open-on-output = "Dell Inc. DELL U3223QE 557Y9P3";
+                    #   };
+                    # }
+
+                    ## OUTPUTS ##
+
+                    {
+                      output = {
+                        _args = [ "eDP-1" ];
+                        scale = 2.0;
+                        position._props = {
+                          x = 0;
+                          y = 0;
+                        };
+                      };
+                    }
+                    {
+                      output = {
+                        _args = [ "Dell Inc. DELL U3223QE 557Y9P3" ];
+                        scale = 1.25;
+                        position._props = {
+                          x = -576;
+                          y = -1728;
+                        };
+                      };
+                    }
                   ];
                 };
           };
