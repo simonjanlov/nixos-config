@@ -1313,7 +1313,7 @@
 
    #+end_src
 
-   #+begin_src emacs-lisp :tangle yes
+   #+begin_src emacs-lisp :tangle no
 
      (use-package ef-themes
        :ensure t
@@ -1321,6 +1321,39 @@
        (modus-themes-load-theme 'ef-dream))
 
    #+end_src
+
+# Charcoal black theme
+# doom-zenburn
+# Citrus ocean theme
+
+   #+begin_src emacs-lisp :tangle no
+
+     (use-package creamsody-theme
+       :ensure t
+       :config
+       (load-theme 'creamsody-dark))
+
+   #+end_src
+
+   # REALLY NICE ONE grey/yellow/purple
+   #+begin_src emacs-lisp :tangle yes
+
+     (use-package doom-themes
+       :ensure t
+       :config
+       (load-theme 'doom-monokai-spectrum))
+
+   #+end_src
+
+   #+begin_src emacs-lisp :tangle no
+
+     (use-package base16-theme
+       :ensure t
+       :config
+       (load-theme 'base16-darkmoss))
+
+   #+end_src
+
 
 ** Modeline
 
