@@ -13,7 +13,8 @@
   simon.work.enable = true;
 
   simon.gnome-paperwm.enable = true;
-  simon.prompt-styling.enable = true;
+  simon.niri.enable = true;
+  # simon.prompt-styling.enable = true;
 
   simon.backups.paths = [
     "/home/simon"
