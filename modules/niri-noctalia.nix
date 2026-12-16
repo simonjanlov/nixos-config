@@ -374,6 +374,11 @@ with lib;
                     }
                   )
 
+                  (mkIf (config.networking.hostName == "michi")
+                    {
+                      input.touchpad.tap = {};
+                    })
+
                   (mkIf (config.networking.hostName == "aibo")
                     {
                       _children = [
