@@ -37,6 +37,7 @@ with lib;
           DISABLE_NEW_RELEASE_CHECK = "true";
           DB_WAL_MODE = "true";
           BROWSER_CONNECT_ONDEMAND = "true";
+          CRAWLER_FULL_PAGE_ARCHIVE = "true";
         };
       };
 
