@@ -151,18 +151,20 @@ with lib;
                       ## Focus workspace ##
                       "Mod+Page_Down".focus-workspace-down = {};
                       "Mod+Page_Up".focus-workspace-up = {};
-                      "Mod+1".focus-workspace = "01-chat";
-                      "Mod+2".focus-workspace = "02-browser";
+                      "Mod+1".focus-workspace = "01-dashboard";
+                      "Mod+2".focus-workspace = "02-emacs";
                       "Mod+3".focus-workspace = "03-terminal";
-                      "Mod+4".focus-workspace = "04-emacs";
-                      "Mod+5".focus-workspace = "05-misc";
+                      "Mod+4".focus-workspace = "04-browser";
+                      "Mod+5".focus-workspace = "05-chat";
+                      "Mod+6".focus-workspace = "06-misc";
 
                       ## Move window to workspace ##
-                      "Mod+Shift+1".move-window-to-workspace = "01-chat";
-                      "Mod+Shift+2".move-window-to-workspace = "02-browser";
+                      "Mod+Shift+1".move-window-to-workspace = "01-dashboard";
+                      "Mod+Shift+2".move-window-to-workspace = "02-emacs";
                       "Mod+Shift+3".move-window-to-workspace = "03-terminal";
-                      "Mod+Shift+4".move-window-to-workspace = "04-emacs";
-                      "Mod+Shift+5".move-window-to-workspace = "05-misc";
+                      "Mod+Shift+4".move-window-to-workspace = "04-browser";
+                      "Mod+Shift+5".move-window-to-workspace = "05-chat";
+                      "Mod+Shift+6".move-window-to-workspace = "06-misc";
 
                       ## Spawn programs ##
                       "Mod+E".spawn = [ "emacs" ];
@@ -231,11 +233,9 @@ with lib;
                     };
 
                     _children = [
-                      { spawn-at-startup = "slack"; }
                       { spawn-at-startup = "firefox"; }
                       { spawn-at-startup = "foot"; }
                       { spawn-at-startup = "foot"; }
-                      { spawn-sh-at-startup = "emacs ~/Documents/notes/general-daily/notes-log-2026.org"; }
                       { spawn-at-startup = "emacs"; }
 
                       {
@@ -274,17 +274,6 @@ with lib;
                           {
                             match._props = {
                               app-id = "slack";
-                              at-startup = true;
-                            };
-                          }
-                          { open-on-workspace = "01-chat"; }
-                        ];
-                      }
-                      {
-                        window-rule._children = [
-                          {
-                            match._props = {
-                              app-id = "slack";
                             };
                           }
                           { open-maximized = true; }
@@ -299,7 +288,7 @@ with lib;
                             };
                           }
                           # { opacity = 0.95; }
-                          { open-on-workspace = "02-browser"; }
+                          { open-on-workspace = "04-browser"; }
                         ];
                       }
                       {
@@ -326,7 +315,7 @@ with lib;
                       #   ];
                       # }
                       {
-                        # Emacs at startup should open on 04-emacs
+                        # Emacs at startup should open on 02-emacs
                         window-rule._children = [
                           {
                             match._props = {
@@ -334,7 +323,7 @@ with lib;
                               at-startup = true;
                             };
                           }
-                          { open-on-workspace = "04-emacs"; }
+                          { open-on-workspace = "02-emacs"; }
                         ];
                       }
                       {
@@ -350,45 +339,67 @@ with lib;
                       }
 
                       ## WORKSPACES ##
-                      { workspace._args = [ "01-chat" ]; }
-                      { workspace._args = [ "02-browser" ]; }
+                      { workspace._args = [ "01-dashboard" ]; }
+                      { workspace._args = [ "02-emacs" ]; }
                       { workspace._args = [ "03-terminal" ]; }
-                      { workspace._args = [ "04-emacs" ]; }
-                      { workspace._args = [ "05-misc" ]; }
+                      { workspace._args = [ "04-browser" ]; }
+                      { workspace._args = [ "05-chat" ]; }
+                      { workspace._args = [ "06-misc" ]; }
 
                       # { workspace = {
-                      #     _args = [ "04-emacs" ];
+                      #     _args = [ "02-emacs" ];
                       #     open-on-output = "Dell Inc. DELL U3223QE 557Y9P3";
                       #   };
                       # }
                     ];
                   }
+
+                  (mkIf config.simon.work.enable
+                    {
+                      _children = [
+                        { spawn-sh-at-startup = "emacs ~/Documents/notes/general-daily/notes-log-2026.org"; }
+                        { spawn-at-startup = "slack"; }
+                        {
+                          window-rule._children = [
+                            {
+                              match._props = {
+                                app-id = "slack";
+                                at-startup = true;
+                              };
+                            }
+                            { open-on-workspace = "05-chat"; }
+                          ];
+                        }
+                      ];
+                    }
+                  )
+
                   (mkIf (config.networking.hostName == "aibo")
-                  {
-                    _children = [
-                      ## OUTPUTS FOR AIBO ##
-                      {
-                        output = {
-                          _args = [ "eDP-1" ];
-                          scale = 2.0;
-                          position._props = {
-                            x = 0;
-                            y = 0;
+                    {
+                      _children = [
+                        ## OUTPUTS FOR AIBO ##
+                        {
+                          output = {
+                            _args = [ "eDP-1" ];
+                            scale = 2.0;
+                            position._props = {
+                              x = 0;
+                              y = 0;
+                            };
                           };
-                        };
-                      }
-                      {
-                        output = {
-                          _args = [ "Dell Inc. DELL U3223QE 557Y9P3" ];
-                          scale = 1.25;
-                          position._props = {
-                            x = -576;
-                            y = -1728;
+                        }
+                        {
+                          output = {
+                            _args = [ "Dell Inc. DELL U3223QE 557Y9P3" ];
+                            scale = 1.25;
+                            position._props = {
+                              x = -576;
+                              y = -1728;
+                            };
                           };
-                        };
-                      }
-                    ];
-                  })
+                        }
+                      ];
+                    })
                 ];
           };
           programs.noctalia = {
