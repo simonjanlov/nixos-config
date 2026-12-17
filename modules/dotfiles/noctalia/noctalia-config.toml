@@ -105,6 +105,10 @@ background_opacity = 0.96999997831881046
 font_family = "DejaVuSansM Nerd Font"
 show_close_buttons = false
 
+    [shell.screen_corners]
+    enabled = true
+    size = 28
+
     [shell.shadow]
     alpha = 0.67999998480081558
 
